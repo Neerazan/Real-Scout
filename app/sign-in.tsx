@@ -9,25 +9,25 @@ import {
   View,
 } from "react-native";
 
-// import { login } from "@/lib/appwrite";
+import { login } from "@/lib/appwrite";
 import { Redirect } from "expo-router";
-// import { useGlobalContext } from "@/lib/global-provider";
+import { useGlobalContext } from "@/lib/global-provider";
 import icons from "@/constants/icons";
 import images from "@/constants/images";
 
 const Auth = () => {
-  // const { refetch, loading, isLogged } = useGlobalContext();
+  const { refetch, loading, isLogged } = useGlobalContext();
 
-  // if (!loading && isLogged) return <Redirect href="/" />;
+  if (!loading && isLogged) return <Redirect href="/" />;
 
-  // const handleLogin = async () => {
-  //   const result = await login();
-  //   if (result) {
-  //     refetch();
-  //   } else {
-  //     Alert.alert("Error", "Failed to login");
-  //   }
-  // };
+  const handleLogin = async () => {
+    const result = await login();
+    if (result) {
+      refetch();
+    } else {
+      Alert.alert("Error", "Failed to login");
+    }
+  };
 
   return (
     <SafeAreaView className="bg-white h-full">
@@ -57,7 +57,7 @@ const Auth = () => {
           </Text>
 
           <TouchableOpacity
-            // onPress={handleLogin}
+            onPress={handleLogin}
             className="bg-white shadow-md shadow-zinc-300 rounded-full w-full py-4 mt-5"
           >
             <View className="flex flex-row items-center justify-center">
